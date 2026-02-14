@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Sparkles } from "lucide-react";
 import { useTranslationStore } from "@/stores/translation-store";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export function TranslationResult() {
   const { inputText, signSequence } = useTranslationStore();
@@ -94,8 +96,18 @@ export function TranslationResult() {
         </Button>
 
         {aiExplanation && (
-          <div className="rounded-md border bg-muted/50 p-3 text-sm whitespace-pre-wrap">
-            {aiExplanation}
+          <div className="rounded-md border bg-muted/50 p-3 text-sm prose prose-sm dark:prose-invert max-w-none
+            prose-headings:font-semibold prose-headings:text-foreground
+            prose-h3:text-sm prose-h3:mt-3 prose-h3:mb-1
+            prose-p:text-foreground prose-p:leading-relaxed prose-p:my-1
+            prose-strong:text-foreground prose-strong:font-semibold
+            prose-ul:my-1 prose-ul:pl-4 prose-li:my-0.5
+            prose-ol:my-1 prose-ol:pl-4
+            prose-code:bg-muted prose-code:px-1 prose-code:rounded prose-code:text-xs
+            prose-hr:my-2">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {aiExplanation}
+            </ReactMarkdown>
           </div>
         )}
       </CardContent>
