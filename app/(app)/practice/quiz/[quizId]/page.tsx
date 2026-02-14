@@ -132,6 +132,24 @@ export default function QuizPage() {
     );
   }
 
+  if (quiz.questions.length === 0) {
+    return (
+      <div className="space-y-6">
+        <PageHeader title={quiz.title} description={quiz.description ?? undefined} />
+        <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-16 text-center">
+          <p className="text-2xl">📋</p>
+          <p className="font-medium">No questions available yet</p>
+          <p className="text-sm text-muted-foreground">
+            This quiz doesn&apos;t have any questions loaded. Please re-run the seed script or check back later.
+          </p>
+          <Button variant="outline" onClick={() => router.back()}>
+            Go Back
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   if (results) {
     return (
       <div className="space-y-6">

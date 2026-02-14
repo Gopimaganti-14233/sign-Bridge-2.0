@@ -496,6 +496,76 @@ async function seed() {
     }
   });
 
+  // Common Phrases quiz questions (intermediate)
+  const phrasesQuiz = insertedQuizzes.find(q => q.title === "Common Phrases Quiz")!;
+  const phraseQuizSigns = [
+    { name: "Yes", slug: "isl-phrase-yes" },
+    { name: "No", slug: "isl-phrase-no" },
+    { name: "Help", slug: "isl-phrase-help" },
+    { name: "Water", slug: "isl-phrase-water" },
+    { name: "Food", slug: "isl-phrase-food" },
+    { name: "Stop", slug: "isl-phrase-stop" },
+    { name: "Come", slug: "isl-phrase-come" },
+    { name: "What", slug: "isl-phrase-what" },
+    { name: "Where", slug: "isl-phrase-where" },
+    { name: "Why", slug: "isl-phrase-why" },
+  ];
+  const allPhraseNames = phraseQuizSigns.map(p => p.name);
+  phraseQuizSigns.forEach((phrase, i) => {
+    if (signMap[phrase.slug]) {
+      const options = [phrase.name];
+      const others = allPhraseNames.filter(n => n !== phrase.name);
+      for (let j = 0; j < 3 && others.length > 0; j++) {
+        const idx = Math.floor(Math.random() * others.length);
+        options.push(others.splice(idx, 1)[0]);
+      }
+      options.sort(() => Math.random() - 0.5);
+      quizQuestionsData.push({
+        quizId: phrasesQuiz.id,
+        signId: signMap[phrase.slug],
+        questionType: "image_to_text",
+        questionText: "What phrase does this sign represent?",
+        options,
+        correctAnswer: phrase.name,
+        sortOrder: i + 1,
+      });
+    }
+  });
+
+  // Family Signs quiz questions
+  const familyQuiz = insertedQuizzes.find(q => q.title === "Family Signs Quiz")!;
+  const familyQuizSigns = [
+    { name: "Mother", slug: "isl-family-mother" },
+    { name: "Father", slug: "isl-family-father" },
+    { name: "Brother", slug: "isl-family-brother" },
+    { name: "Sister", slug: "isl-family-sister" },
+    { name: "Grandfather", slug: "isl-family-grandfather" },
+    { name: "Grandmother", slug: "isl-family-grandmother" },
+    { name: "Baby", slug: "isl-family-baby" },
+    { name: "Family", slug: "isl-family-family" },
+  ];
+  const allFamilyNames = familyQuizSigns.map(f => f.name);
+  familyQuizSigns.forEach((fam, i) => {
+    if (signMap[fam.slug]) {
+      const options = [fam.name];
+      const others = allFamilyNames.filter(n => n !== fam.name);
+      for (let j = 0; j < 3 && others.length > 0; j++) {
+        const idx = Math.floor(Math.random() * others.length);
+        options.push(others.splice(idx, 1)[0]);
+      }
+      options.sort(() => Math.random() - 0.5);
+      quizQuestionsData.push({
+        quizId: familyQuiz.id,
+        signId: signMap[fam.slug],
+        questionType: "image_to_text",
+        questionText: "What family sign does this represent?",
+        options,
+        correctAnswer: fam.name,
+        sortOrder: i + 1,
+      });
+    }
+  });
+
   if (quizQuestionsData.length > 0) {
     await db.insert(schema.quizQuestions).values(quizQuestionsData);
     console.log(`Inserted ${quizQuestionsData.length} quiz questions`);

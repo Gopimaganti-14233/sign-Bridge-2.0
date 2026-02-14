@@ -77,11 +77,10 @@ export function useGestureRecognition(
             }
           }
         } catch {
-          // Model not available — still show hand tracking
-          // Use a simple heuristic based on landmark positions
-          const label = getSimpleGestureLabel(handLandmarks);
-          if (label) {
-            setPrediction(label, 0.8);
+          // TF model not available — use ISL heuristic classifier
+          const result = await getISLGestureLabel(handLandmarks);
+          if (result) {
+            setPrediction(result.label, result.confidence);
           }
         }
       } else {
@@ -123,26 +122,16 @@ export function useGestureRecognition(
   return { detect };
 }
 
-// Simple heuristic for demo when model is not available
-function getSimpleGestureLabel(landmarks: HandLandmark[]): string | null {
-  if (landmarks.length < 21) return null;
-
-  // Check if fingers are extended by comparing tip y to pip y
-  const tipIndices = [4, 8, 12, 16, 20];
-  const pipIndices = [3, 6, 10, 14, 18];
-
-  let extendedCount = 0;
-  for (let i = 0; i < tipIndices.length; i++) {
-    const tip = landmarks[tipIndices[i]];
-    const pip = landmarks[pipIndices[i]];
-    if (tip.y < pip.y) extendedCount++;
+// ISL heuristic classifier — used when TF.js model is unavailable
+async function getISLGestureLabel(
+  landmarks: HandLandmark[]
+): Promise<{ label: string; confidence: number } | null> {
+  try {
+    const { classifyISLSign } = await import(
+      "@/lib/ml/isl-heuristic-classifier"
+    );
+    return classifyISLSign(landmarks);
+  } catch {
+    return null;
   }
-
-  // Very simple gesture detection for demo
-  if (extendedCount === 0) return "Fist";
-  if (extendedCount === 5) return "Open Hand";
-  if (extendedCount === 1 && landmarks[8].y < landmarks[6].y) return "Point";
-  if (extendedCount === 2) return "Peace";
-
-  return null;
 }
