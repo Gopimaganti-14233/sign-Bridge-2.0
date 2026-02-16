@@ -88,35 +88,6 @@ Communication barriers between hearing and non-hearing individuals remain a sign
 | Google Gemini (gemini-2.0-flash) | AI-assisted translation and explanations |
 | Web Speech API | Voice recognition and text-to-speech |
 
-## Architecture
-
-```
-┌─────────────────────────────────────────────────┐
-│                   Client (Browser)               │
-│  ┌──────────┐ ┌──────────┐ ┌──────────────────┐ │
-│  │ Next.js  │ │ Zustand  │ │  MediaPipe +     │ │
-│  │ App      │ │ Stores   │ │  TensorFlow.js   │ │
-│  │ Router   │ │          │ │  (Client ML)     │ │
-│  └────┬─────┘ └──────────┘ └──────────────────┘ │
-│       │                                          │
-│  ┌────┴──────────────────────────────────────┐   │
-│  │     React Server Components + API Routes   │   │
-│  └────┬──────────────────────────────────────┘   │
-└───────┼──────────────────────────────────────────┘
-        │
-┌───────┼──────────────────────────────────────────┐
-│       │            External Services              │
-│  ┌────┴─────┐ ┌──────────┐ ┌──────────────────┐  │
-│  │ Neon     │ │ Clerk    │ │ UploadThing      │  │
-│  │ Postgres │ │ Auth     │ │ (File Storage)   │  │
-│  └──────────┘ └──────────┘ └──────────────────┘  │
-│  ┌──────────┐ ┌──────────────────────────────┐   │
-│  │ Google   │ │ Web Speech API (Browser)     │   │
-│  │ Gemini   │ │                              │   │
-│  └──────────┘ └──────────────────────────────┘   │
-└──────────────────────────────────────────────────┘
-```
-
 ## Database Schema
 
 12 tables covering users, content, progress, and assessments:
@@ -154,13 +125,6 @@ The application covers the following ISL categories:
 - **Colors, Days, Emergency signs**
 
 Content is sourced from ISL reference materials. The app includes a disclaimer that ISL may have regional variations.
-
-## Deployment
-
-- **Hosting**: Vercel (optimal for Next.js)
-- **Database**: Neon (auto-scaling serverless PostgreSQL)
-- **CDN**: Vercel Edge Network for static assets and ML model files
-- **File Storage**: UploadThing CDN
 
 ## Future Roadmap
 
