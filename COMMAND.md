@@ -11,5 +11,4 @@ pnpm db:seed
 pnpm dev
 
 # Start Webhook
-
-ngrok http --url=[YOUR_NGROK_DOMAIN] 3000
+ngrok http 3000 --hostname=carley-mastlike-oswaldo.ngrok-free.dev
